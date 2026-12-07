@@ -1,0 +1,14 @@
+target/
+.git/
+.idea/
+.vscode/
+  
+.settings/
+.classpath
+.project
+  
+.env
+.env.*
+uploads/
+*.log
+HELP.md
