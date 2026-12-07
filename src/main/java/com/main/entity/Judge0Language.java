@@ -21,7 +21,7 @@ public enum Judge0Language {
 
 	    public static int getId(ProgrammingLanguage language) {
 	        for (Judge0Language item : values()) {
-	            if (item.language == language) {
+	            if (item.language == language) {//judge0 language == programming language 
 	                return item.languageId;
 	            }
 	        }

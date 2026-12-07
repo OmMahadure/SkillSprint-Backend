@@ -17,4 +17,5 @@ public interface TestCaseRepo extends JpaRepository<TestCase, Long>{
 	    List<TestCase> findByQuestion_IdAndSampleFalseOrderByExecutionOrderAsc(
 	        Long questionId
 	    );
+	    
 }

@@ -24,6 +24,6 @@ public record QuestionRequest(
 		    Difficulty difficulty,
 		    
 		    @NotEmpty 
-		    List<@Valid TestCaseRequest> testCases) {
+		    @Valid List< TestCaseRequest> testCases) {
 
 }

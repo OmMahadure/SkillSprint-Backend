@@ -1,4 +1,5 @@
 package com.main.service;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -21,17 +22,21 @@ public class QuestionService {
 
     // Admin: create a question as DRAFT
     @Transactional
-    public QuestionResponse createQuestion(QuestionRequest request) {
-
+    
+    public List<QuestionResponse> createQuestion(List<QuestionRequest> request) {
+    	
+    	 List<QuestionResponse> responses = new ArrayList<>();
+    	
+    	for(QuestionRequest req: request) {
         Question question = new Question();
 
-        question.setTitle(request.title());
-        question.setDescription(request.description());
-        question.setTopic(request.topic());
-        question.setDifficulty(request.difficulty());
+        question.setTitle(req.title());
+        question.setDescription(req.description());
+        question.setTopic(req.topic());
+        question.setDifficulty(req.difficulty());
         question.setStatus(QuestionStatus.DRAFT);
 
-        for (TestCaseRequest test : request.testCases()) {
+        for (TestCaseRequest test : req.testCases()) {
 
             TestCase testCase = new TestCase();
 
@@ -45,10 +50,12 @@ public class QuestionService {
         }
 
         Question saved = questionRepository.save(question);
-
-        return mapQuestion(saved, false);
-    }
+        
+        responses.add( mapQuestion(saved, false));
+    	}
+        return responses;
     
+    }
     private QuestionResponse mapQuestion(
             Question question, boolean includeHidden
         ) {
@@ -122,6 +129,20 @@ public class QuestionService {
             ));
 
         question.setStatus(QuestionStatus.PUBLISHED);
+
+        return mapQuestion(questionRepository.save(question), true);
+    }
+    
+ // Admin: Un-publish a question
+    @Transactional
+    public QuestionResponse unPublishQuestion(Long id) {
+
+        Question question = questionRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Question not found"
+            ));
+
+        question.setStatus(QuestionStatus.DRAFT);
 
         return mapQuestion(questionRepository.save(question), true);
     }

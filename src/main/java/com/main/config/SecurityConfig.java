@@ -25,7 +25,7 @@ public class SecurityConfig {
 			.csrf(csrf->csrf.disable())
 			.formLogin(form-> form.disable())
 			.httpBasic(basic-> basic.disable())
-			 .cors(Customizer.withDefaults())
+			 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 			.sessionManagement(session -> session
 	                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
 	            )
@@ -35,10 +35,10 @@ public class SecurityConfig {
 									"/api/auth/login").permitAll()
 					
 					.requestMatchers("/api/admin/**").hasRole("ADMIN")
+					
 					.requestMatchers(HttpMethod.GET, 
-									"/api/questions",
-									"/api/questions/{id}").permitAll()
-					.requestMatchers("/api/code/template/**").permitAll()
+									"/api/code/template/{language}").permitAll()
+					.requestMatchers("/api/health").permitAll()
 					.anyRequest().authenticated()
 					)
 				
@@ -63,7 +63,7 @@ public class SecurityConfig {
 	        );
 
 	        config.setAllowedMethods(
-	            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+	            List.of("GET", "POST", "PUT","PATCH" ,"DELETE", "OPTIONS")
 	        );
 
 	        config.setAllowedHeaders(

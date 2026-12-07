@@ -12,7 +12,9 @@ import com.main.service.QuestionService;
 
 import jakarta.validation.Valid;
 
+
 @RestController
+@CrossOrigin(origins ="http://localhost:5173")
 public class QuestionController {
 
     private final QuestionService questionService;
@@ -41,12 +43,13 @@ public class QuestionController {
 
     // Admin APIs
 
-    @PostMapping("/api/admin/question/createquestion")
-    public ResponseEntity<QuestionResponse> createQuestion(
-        @Valid @RequestBody QuestionRequest request
+    @PostMapping("/api/admin/question/createquestions")
+    public ResponseEntity<List<QuestionResponse>> createQuestion(
+        @Valid @RequestBody List< QuestionRequest> requests
     ) {
+    	
         return ResponseEntity.status(HttpStatus.CREATED)
-            .body(questionService.createQuestion(request));
+            .body(questionService.createQuestion(requests));
     }
 
     @GetMapping("/api/admin/questions")
@@ -64,6 +67,16 @@ public class QuestionController {
             questionService.publishQuestion(id)
         );
     }
+    
+    @PatchMapping("/api/admin/questions/{id}/unpublish")
+    public ResponseEntity<QuestionResponse> unPublishQuestion(
+        @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(
+            questionService.unPublishQuestion(id)
+        );
+    }
+    
     
  // Delete question
     @DeleteMapping("/api/admin/question/deletequestion/{id}")

@@ -9,6 +9,7 @@ import com.main.service.CodeTemplates;
 
 @RestController
 @RequestMapping("/api/code")
+@CrossOrigin(origins ="http://localhost:5173")
 public class CodeTemplateController {
 
     private CodeTemplates codeTemplates;
