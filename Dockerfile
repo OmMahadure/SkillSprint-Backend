@@ -17,4 +17,4 @@ USER appuser
 
 EXPOSE 8080
 
-ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=75 -Dserver.port=${PORT:-8080} -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=75 -Duser.timezone=Asia/Kolkata -Dserver.port=${PORT:-8080} -jar app.jar"]
