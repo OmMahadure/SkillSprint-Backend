@@ -60,7 +60,6 @@ public class SecurityConfig {
 
 	        config.setAllowedOrigins(
 	            List.of("http://localhost:5173",
-	            		"https://skillsprint-lheo.onrender.com",
 	            		"https://skillsprint-assessments.vercel.app")
 	        );
 
